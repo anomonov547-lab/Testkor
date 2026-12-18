@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TESTKOR — Yagona platforma</title>
+<style>
+:root{--red:#650d1d;--red2:#8e172b;--gold:#d8b45c;--gold2:#f3d98e;--bg:#16090d;--panel:#241016;--muted:#c7b7ba;--line:#68404a;--green:#3c9b70}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#42101d 0,#16090d 55%);color:#fff7e8;font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+header{padding:18px 5%;border-bottom:1px solid #8e6a38;background:#210b12eF;position:sticky;top:0;z-index:5;backdrop-filter:blur(10px)}
+.brand{display:flex;align-items:center;gap:12px}.crown{font-size:30px}.brand h1{margin:0;color:var(--gold2);letter-spacing:3px;font-size:24px}.brand small{display:block;color:#d7c4c5;letter-spacing:1px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}button,.navbtn{border:1px solid #9a7540;background:#38131e;color:#ffedc2;padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:650}button:hover,.navbtn.active{background:linear-gradient(135deg,#a11e35,#5d0d20);border-color:var(--gold2)}button:disabled{opacity:.45;cursor:not-allowed}
+main{max-width:1100px;margin:28px auto;padding:0 16px}.hero,.panel,.stat{background:linear-gradient(145deg,#30131c,#1e0c12);border:1px solid #8a6839;border-radius:18px;box-shadow:0 12px 35px #0005}.hero{padding:28px;text-align:center}.hero h2{color:var(--gold2);font-size:clamp(24px,4vw,38px);margin:5px}.hero p{color:var(--muted);max-width:680px;margin:10px auto 20px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:18px 0}.stat{padding:18px}.stat strong{display:block;font-size:27px;color:var(--gold2)}.stat span{color:var(--muted);font-size:13px}
+.panel{padding:22px;margin:18px 0}.panel h2,.panel h3{color:var(--gold2);margin-top:0}.muted{color:var(--muted)}.row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1;min-width:180px}
+label{display:block;color:#e9d8b4;font-size:13px;margin:12px 0 6px}input,select,textarea{width:100%;padding:12px;border-radius:9px;border:1px solid #805b43;background:#170a0f;color:#fff7e8;font:inherit}textarea{min-height:85px;resize:vertical}
+.qcard{padding:16px;border:1px solid #68404a;border-radius:13px;margin:14px 0;background:#1b0b11}.qcard h4{margin:0 0 8px;color:#f2d78e}.options{display:grid;gap:8px;margin:12px 0}.opt{padding:12px;border:1px solid #68404a;border-radius:9px;background:#2b111a;cursor:pointer}.opt.selected{border-color:var(--gold2);background:#4a1b27}.opt.correct{border-color:#55bd88;background:#123b2b}.opt.wrong{border-color:#d76b6b;background:#4a171d}
+.feedback{padding:12px;border-radius:9px;margin:12px 0}.good{background:#123b2b;border:1px solid #55bd88}.bad{background:#4a171d;border:1px solid #d76b6b}
+.progress{height:8px;background:#3a2028;border-radius:20px;overflow:hidden;margin:14px 0}.progress div{height:100%;background:linear-gradient(90deg,#a51c36,#f0d27d);width:0}
+.badge{display:inline-block;border:1px solid #947342;color:#f4d98f;border-radius:20px;padding:3px 9px;font-size:12px}
+.testitem{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid #68404a;padding:14px;border-radius:12px;margin:10px 0;background:#1d0c12}
+.hidden{display:none!important}.right{margin-left:auto}.tiny{font-size:12px}.gold{color:var(--gold2)}footer{text-align:center;color:#bca9ad;padding:30px 12px;font-size:12px}
+@media(max-width:600px){header{padding:14px}nav button{flex:1 1 42%;padding:9px 7px;font-size:13px}.panel{padding:16px}.testitem{align-items:flex-start;flex-direction:column}.testitem button{width:100%}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="crown">👑</div><div><h1>TESTKOR</h1><small>ARABTILISTON TA’LIM PLATFORMASI</small></div></div>
+ <nav>
+  <button class="navbtn active" data-page="home">Bosh sahifa</button>
+  <button class="navbtn" data-page="create">Test tuzish</button>
+  <button class="navbtn" data-page="tests">Testlar</button>
+  <button class="navbtn" data-page="history">Natijalar</button>
+  <button class="navbtn" data-page="ranking">Reyting</button>
+ </nav>
+</header>
+<main>
+<section id="home" class="page">
+ <div class="hero"><div class="badge">Yagona platforma • Demo versiya</div><h2>Bilimingizni sinab ko‘ring</h2><p>Test yarating, o‘quvchilarga taqdim eting va natijalarni kuzating. TESTKOR — arab tili bilimlarini baholash uchun qulay muhit.</p><div class="row"><button onclick="showPage('tests')">Testni boshlash</button><button onclick="showPage('create')">Yangi test yaratish</button></div></div>
+ <div class="grid"><div class="stat"><strong id="statTests">0</strong><span>Yaratilgan testlar</span></div><div class="stat"><strong id="statAttempts">0</strong><span>Topshirilgan urinishlar</span></div><div class="stat"><strong id="statStudents">0</strong><span>Ishtirokchilar</span></div><div class="stat"><strong id="statAverage">0%</strong><span>O‘rtacha natija</span></div></div>
+ <div class="panel"><h3>Platforma qanday ishlaydi?</h3><p>1. Test tuzuvchi savollar va javoblarni kiritadi.</p><p>2. Test administrator tasdig‘idan keyin e’lon qilinadi. Ushbu demoda tasdiqlash tugmasi sinov uchun mavjud.</p><p>3. O‘quvchi ism-familiyasini kiritib test topshiradi.</p><p>4. Natija urinishlar tarixiga va umumiy reytingga qo‘shiladi.</p><p class="muted tiny">Eslatma: hozirgi versiya ma’lumotlarni faqat shu brauzer qurilmasida saqlaydi.</p></div>
+</section>
+
+<section id="create" class="page hidden">
+ <div class="panel"><h2>Yangi test yaratish</h2><div class="row"><div><label>Test nomi</label><input id="testTitle" placeholder="Masalan: A0 — 1-test"></div><div><label>Daraja</label><select id="testLevel"><option>A0</option><option>A1</option><option>A2</option><option>B1</option><option>B2</option></select></div><div><label>Vaqt (daqiqada, 0 — cheklovsiz)</label><input id="testTime" type="number" min="0" value="0"></div></div>
+ <div class="row"><div><label>Test tavsifi</label><input id="testDesc" placeholder="Qisqacha izoh (ixtiyoriy)"></div><div><label>Urinishlar</label><select disabled><option>Cheksiz (loyiha standarti)</option></select></div></div>
+ <hr style="border-color:#68404a;margin:22px 0"><h3>Savollar</h3><div id="questions"></div><button onclick="addQuestion()">＋ Savol qo‘shish</button> <button onclick="saveTest()">Testni saqlash</button><p class="muted tiny">Har bir savol uchun hozircha A/B/C/D turi ishlaydi. Keyingi versiyada yozma, moslashtirish va boshqa turlar ulanadi.</p></div>
+</section>
+
+<section id="tests" class="page hidden">
+ <div class="panel"><h2>Mavjud testlar</h2><p class="muted">Faqat e’lon qilingan testlar o‘quvchiga ko‘rinadi.</p><div id="testList"></div></div>
+ <div id="takePanel" class="panel hidden"></div>
+</section>
+
+<section id="history" class="page hidden"><div class="panel"><h2>Natijalar tarixi</h2><div id="historyList"></div></div></section>
+<section id="ranking" class="page hidden"><div class="panel"><h2>🏆 Ommaviy reyting</h2><p class="muted">Har bir o‘quvchining eng yaxshi natijasi hisobga olinadi.</p><div id="rankingList"></div></div></section>
+</main>
+<footer>👑 TESTKOR — Arabtiliston bilan bilim sari</footer>
+<script>
+const KEY='testkor_unified_demo_v1';
+let db=JSON.parse(localStorage.getItem(KEY)||'{"tests":[],"attempts":[]}');
+let activeTest=null, qIndex=0, answers=[], checked=false, remaining=0, timer=null, selectedOption=null;
+function persist(){localStorage.setItem(KEY,JSON.stringify(db));renderAll()}
+function showPage(id){document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='tests')renderTests();if(id==='history')renderHistory();if(id==='ranking')renderRanking()}
+document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function addQuestion(data={}){let n=document.querySelectorAll('.qcard').length+1;let el=document.createElement('div');el.className='qcard';el.innerHTML=`<h4>Savol <span class="qnum">${n}</span></h4><label>Savol matni</label><textarea class="qtext" placeholder="Savolni kiriting">${data.text||''}</textarea><div class="row"><div><label>A varianti</label><input class="op" value="${data.options?.[0]||''}"></div><div><label>B varianti</label><input class="op" value="${data.options?.[1]||''}"></div></div><div class="row"><div><label>C varianti</label><input class="op" value="${data.options?.[2]||''}"></div><div><label>D varianti</label><input class="op" value="${data.options?.[3]||''}"></div></div><div class="row"><div><label>To‘g‘ri javob</label><select class="correct"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select></div><div><label>Ball</label><input class="points" type="number" min="1" value="${data.points||1}"></div></div><button class="remove" type="button">Savolni o‘chirish</button>`;el.querySelector('.correct').value=String(data.correct??0);el.querySelector('.remove').onclick=()=>{el.remove();renumber()};document.getElementById('questions').appendChild(el);renumber()}
+function renumber(){document.querySelectorAll('.qnum').forEach((x,i)=>x.textContent=i+1)}
+function saveTest(){let title=document.getElementById('testTitle').value.trim();let cards=[...document.querySelectorAll('.qcard')];if(!title){alert('Test nomini kiriting.');return}if(!cards.length){alert('Kamida bitta savol qo‘shing.');return}let qs=[];for(let c of cards){let text=c.querySelector('.qtext').value.trim(),ops=[...c.querySelectorAll('.op')].map(x=>x.value.trim()),correct=+c.querySelector('.correct').value,points=Math.max(1,+c.querySelector('.points').value||1);if(!text||ops.some(x=>!x)){alert('Har bir savol va uning 4 ta variantini to‘ldiring.');return}qs.push({text,options:ops,correct,points})}db.tests.push({id:Date.now(),title,level:document.getElementById('testLevel').value,time:Math.max(0,+document.getElementById('testTime').value||0),desc:document.getElementById('testDesc').value.trim(),questions:qs,status:'pending',created:new Date().toISOString()});persist();document.getElementById('questions').innerHTML='';document.getElementById('testTitle').value='';document.getElementById('testDesc').value='';addQuestion();alert('Test saqlandi va tasdiqlash kutilmoqda. Demo rejimida uni “Testlar” bo‘limidan e’lon qilishingiz mumkin.');showPage('tests')}
+function renderTests(){let el=document.getElementById('testList');if(!db.tests.length){el.innerHTML='<p class="muted">Hozircha test yo‘q. “Test tuzish” bo‘limidan birinchi testni yarating.</p>';return}el.innerHTML=db.tests.map(t=>`<div class="testitem"><div><b>${esc(t.title)}</b><div class="muted tiny">${t.level} • ${t.questions.length} savol • ${t.time?t.time+' daqiqa':'Vaqt cheklovisiz'} • <span class="badge">${t.status==='published'?'E’lon qilingan':'Tasdiq kutilmoqda'}</span></div></div><div>${t.status!=='published'?`<button onclick="publishTest(${t.id})">Tasdiqlash va e’lon qilish</button>`:`<button onclick="startTest(${t.id})">Testni ishlash</button>`} <button onclick="deleteTest(${t.id})">O‘chirish</button></div></div>`).join('')}
+function publishTest(id){let t=db.tests.find(x=>x.id===id);if(t){t.status='published';persist()}}
+function deleteTest(id){if(confirm('Testni o‘chirishni xohlaysizmi?')){db.tests=db.tests.filter(x=>x.id!==id);persist()}}
+function startTest(id){activeTest=db.tests.find(x=>x.id===id);if(!activeTest)return;let name=prompt('Ism va familiyangizni kiriting:');if(!name||!name.trim())return;activeTest.student=name.trim();qIndex=0;answers=Array(activeTest.questions.length).fill(null);checked=false;selectedOption=null;remaining=activeTest.time*60;if(timer)clearInterval(timer);renderQuestion();if(remaining>0)timer=setInterval(()=>{remaining--;let tm=document.getElementById('timer');if(tm)tm.textContent=formatTime(remaining);if(remaining<=0){clearInterval(timer);finishTest(true)}},1000)}
+function formatTime(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function renderQuestion(){let p=document.getElementById('takePanel');p.classList.remove('hidden');let q=activeTest.questions[qIndex];let pct=Math.round(qIndex/activeTest.questions.length*100);p.innerHTML=`<div class="row"><div><span class="badge">${esc(activeTest.level)} • ${esc(activeTest.title)}</span></div><div style="text-align:right"><b id="timer" class="gold">${activeTest.time?formatTime(remaining):'∞'}</b></div></div><div class="progress"><div style="width:${pct}%"></div></div><p class="muted tiny">Savol ${qIndex+1} / ${activeTest.questions.length}</p><h3>${esc(q.text)}</h3><div class="options">${q.options.map((o,i)=>`<div class="opt ${selectedOption===i?'selected':''}" onclick="chooseOption(${i})">${'ABCD'[i]}. ${esc(o)}</div>`).join('')}</div><div id="feedback"></div><div class="row"><button id="checkBtn" onclick="checkAnswer()" ${checked?'disabled':''}>Javobni tekshirish</button><button id="nextBtn" onclick="nextQuestion()" ${!checked?'disabled':''}>${qIndex===activeTest.questions.length-1?'Yakunlash':'Keyingi savol →'}</button></div><p class="muted tiny">Tekshirilgandan keyin javobni o‘zgartirib bo‘lmaydi.</p>`;if(checked)showFeedback()}
+function chooseOption(i){if(checked)return;selectedOption=i;renderQuestion()}
+function checkAnswer(){if(selectedOption===null){alert('Avval javob variantini tanlang.');return}answers[qIndex]=selectedOption;checked=true;renderQuestion();document.getElementById('checkBtn').disabled=true;document.getElementById('nextBtn').disabled=false}
+function showFeedback(){let q=activeTest.questions[qIndex],ok=answers[qIndex]===q.correct;document.getElementById('feedback').innerHTML=`<div class="feedback ${ok?'good':'bad'}">${ok?'✓ To‘g‘ri javob!':'✗ Noto‘g‘ri javob.'} To‘g‘ri javob: <b>${'ABCD'[q.correct]}. ${esc(q.options[q.correct])}</b></div>`;document.querySelectorAll('.opt').forEach((x,i)=>{if(i===q.correct)x.classList.add('correct');else if(i===answers[qIndex])x.classList.add('wrong')})}
+function nextQuestion(){if(!checked)return;if(qIndex<activeTest.questions.length-1){qIndex++;checked=false;selectedOption=null;renderQuestion()}else finishTest(false)}
+function finishTest(auto=false){if(timer)clearInterval(timer);let earned=0,total=0;activeTest.questions.forEach((q,i)=>{total+=q.points;if(answers[i]===q.correct)earned+=q.points});let result={id:Date.now(),testId:activeTest.id,testTitle:activeTest.title,name:activeTest.student,earned,total,percent:Math.round(earned/total*100),date:new Date().toISOString(),auto};db.attempts.push(result);persist();let p=document.getElementById('takePanel');p.classList.remove('hidden');p.innerHTML=`<div style="text-align:center"><div style="font-size:42px">🏆</div><h2 class="gold">Test yakunlandi!</h2><p>${esc(result.name)}, natijangiz:</p><div style="font-size:44px;color:var(--gold2);font-weight:800">${result.percent}%</div><h3>${earned} / ${total} ball</h3><p class="muted">${auto?'Vaqt tugagani sababli test avtomatik yakunlandi.':'Barcha savollar yakunlandi.'}</p><button onclick="showPage('tests')">Testlar sahifasiga qaytish</button></div>`;activeTest=null}
+function renderHistory(){let el=document.getElementById('historyList');if(!db.attempts.length){el.innerHTML='<p class="muted">Hali natijalar mavjud emas.</p>';return}el.innerHTML=[...db.attempts].reverse().map(a=>`<div class="testitem"><div><b>${esc(a.name)}</b><div class="muted tiny">${esc(a.testTitle)} • ${new Date(a.date).toLocaleString('uz-UZ')}</div></div><b class="gold">${a.percent}% (${a.earned}/${a.total})</b></div>`).join('')}
+function renderRanking(){let best={};db.attempts.forEach(a=>{if(!best[a.name]||a.percent>best[a.name].percent)best[a.name]=a});let list=Object.values(best).sort((a,b)=>b.percent-a.percent);document.getElementById('rankingList').innerHTML=list.length?list.map((a,i)=>`<div class="testitem"><b>${i+1}. ${esc(a.name)}</b><b class="gold">${a.percent}%</b></div>`).join(''):'<p class="muted">Reyting hozircha bo‘sh.</p>'}
+function renderAll(){document.getElementById('statTests').textContent=db.tests.length;document.getElementById('statAttempts').textContent=db.attempts.length;document.getElementById('statStudents').textContent=new Set(db.attempts.map(a=>a.name)).size;document.getElementById('statAverage').textContent=(db.attempts.length?Math.round(db.attempts.reduce((s,a)=>s+a.percent,0)/db.attempts.length):0)+'%';renderTests();renderHistory();renderRanking()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+addQuestion();renderAll();
+</script>
+</body></html>
